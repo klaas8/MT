@@ -2,6 +2,7 @@ import json, requests, re, os, time, random, ipaddress
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from preferences import prefs
 from logger import logger
+import waf as waf
 
 IP_LIST = {}
 accounts_list = {}
@@ -91,17 +92,15 @@ def load():
 
 def checkIn(user, pwd, ip):
     global hasE
-    req = requests.session()
-    req.headers.update(headers)
     proxies = {
         'http': f'http://{ip}',
         'https': f'http://{ip}'
     }
-    req.proxies = proxies
     logger.info(f"{format_username(user)} 开始签到")
     try:
         url = 'https://bbs.binmt.cc/member.php?mod=logging&action=login&infloat=yes&handlekey=login&inajax=1&ajaxtarget=fwin_content_login'
-        resp = req.get(url, proxies=proxies, timeout=20)
+        resp, req = waf.fetch(url, proxies=proxies, timeout=20)
+        # resp = req.get(url, proxies=proxies, timeout=20)
         resp.encoding = resp.apparent_encoding
         if resp.ok:
             content = resp.text
