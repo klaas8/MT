@@ -2,7 +2,7 @@
 这是一个用于自动签到MT论坛的脚本，配合 GitHub Actions 实现自动定时执行。  
 详细教程可以去哔哩哔哩搜索
 
-## 绕过阿里云waf挑战
+`更新绕过阿里云waf挑战`
 
 [个人主页](https://bbs.binmt.cc/home.php?mod=space&uid=154493&do=profile)
 
