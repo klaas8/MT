@@ -9,20 +9,12 @@ PERM = [
     0x07, 0x04, 0x11, 0x05, 0x03, 0x1C, 0x22, 0x25, 0x0C, 0x24,
 ]
 
-DEFAULT_UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-)
-
-
 def extract_arg1(html: str):
     m = re.search(r"var\s+arg1\s*=\s*['\"]([0-9A-Fa-f]+)['\"]", html)
     return m.group(1) if m else None
 
-
 def is_challenge(resp) -> bool:
     return "var arg1" in resp.text or "acw_sc__v2" in resp.text
-
 
 def solve_acw_sc_v2(arg1: str) -> str:
     n = len(PERM)
@@ -32,10 +24,9 @@ def solve_acw_sc_v2(arg1: str) -> str:
         for i in range(0, len(u), 2)
     )
 
-
 def fetch(url: str, proxies: dict = None, headers: dict = None, max_retry: int = 3, timeout: int = 30, verbose: bool = False):
     h = {
-        "User-Agent": DEFAULT_UA,
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/86.0.4240.198 Safari/537.36",
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
         "Accept-Encoding": "gzip, deflate",
