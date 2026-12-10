@@ -89,12 +89,12 @@ def verify(proxy):
         return proxy, False, -1
 load()
 successful_proxies = []
-with ThreadPoolExecutor(max_workers=20) as executor:
+with ThreadPoolExecutor(max_workers=100) as executor:
     futures = {executor.submit(verify, proxy): i for i, proxy in enumerate(nVerify)}
     for idx, future in enumerate(as_completed(futures), 1):
         proxy, is_valid, requestTime = future.result()
-        logger.info(f"{idx}: {'√' if is_valid else '×'} {proxy} [{requestTime}ms]")
         if is_valid:
+            logger.info(f"{idx}: {proxy} [{requestTime}ms]")
             successful_proxies.append((proxy, requestTime))
             nVerify.discard(proxy)
 successful_proxies.sort(key=lambda x: x[1])
